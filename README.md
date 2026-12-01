@@ -1,0 +1,5 @@
+El modelo Random Forest obtuvo un recall de 0.71 para la clase Fraude (1). Detectó 15 de las 21 transacciones fraudulentas, dejó pasar 6 y marcó incorrectamente 6 transacciones normales como fraude. En esta prueba con datos simulados, el modelo detectó la mayoría de los fraudes, aunque dejó pasar casi tres de cada diez.
+
+El ROC-AUC de 0.8319 muestra que el modelo tendió a asignar puntuaciones de riesgo más altas a las transacciones fraudulentas que a las normales. Esta métrica evalúa la capacidad de distinguir las clases a través de distintos umbrales. El recall refleja cuántos fraudes se detectaron con el umbral usado para generar las predicciones.
+
+Guardar scaler_fraude.pkl y modelo_fraude_opt.pkl permite reutilizar el escalador y el modelo entrenados. En un despliegue futuro, una API podría cargar ambos archivos desde un bucket de AWS S3, aplicar primero scaler.transform() a las ocho características en el orden del entrenamiento y luego usar predict_proba() para obtener la puntuación de fraude.
